@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Betfair Control Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ===================================== -->
+    <!-- MENU LATERAL -->
+    <!-- ===================================== -->
+
+    <aside class="menu">
+
+        <div class="logo">
+
+            <h1>🎯 Betfair</h1>
+
+            <span>Control Pro</span>
+
+        </div>
+
+        <ul>
+
+            <li class="ativo">
+                <span>📊</span>
+                Dashboard
+            </li>
+
+            <li>
+                <span>📝</span>
+                Nova aposta
+            </li>
+
+            <li>
+                <span>📜</span>
+                Histórico
+            </li>
+
+            <li>
+                <span>📈</span>
+                Estatísticas
+            </li>
+
+            <li>
+                <span>💰</span>
+                Gestão de banca
+            </li>
+
+            <li>
+                <span>⚙</span>
+                Configurações
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+
+    <!-- ===================================== -->
+    <!-- CONTEÚDO -->
+    <!-- ===================================== -->
+
+    <main class="conteudo">
+
+        <!-- Cabeçalho -->
+
+        <header class="topo">
+
+            <div>
+
+                <h2>Dashboard</h2>
+
+                <p>Controle completo da sua gestão na Betfair Exchange.</p>
+
+            </div>
+
+            <div class="usuario">
+
+                <span id="dataAtual"></span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =============================== -->
+        <!-- DASHBOARD -->
+        <!-- =============================== -->
+
+        <section class="cards">
+
+
+
+            <div class="card destaque">
+
+                <div class="icone">
+
+                    💰
+
+                </div>
+
+                <div>
+
+                    <small>Lucro Total</small>
+
+                    <h2 id="lucroTotal">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <div class="icone">
+
+                    📈
+
+                </div>
+
+                <div>
+
+                    <small>ROI</small>
+
+                    <h2 id="roi">
+
+                        0%
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <div class="icone">
+
+                    🎯
+
+                </div>
+
+                <div>
+
+                    <small>Win Rate</small>
+
+                    <h2 id="winrate">
+
+                        0%
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <div class="icone">
+
+                    🟢
+
+                </div>
+
+                <div>
+
+                    <small>Greens</small>
+
+                    <h2 id="greens">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <div class="icone">
+
+                    🔴
+
+                </div>
+
+                <div>
+
+                    <small>Reds</small>
+
+                    <h2 id="reds">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="card destaque-secundario">
+
+                <div class="icone">
+
+                    💵
+
+                </div>
+
+                <div>
+
+                    <small>Banca Atual</small>
+
+                    <h2 id="bancaAtual">
+
+                        R$ 0,00
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =============================== -->
+        <!-- META DA BANCA -->
+        <!-- =============================== -->
+
+        <section class="meta-card">
+
+            <div class="meta-topo">
+
+                <h3>
+
+                    🎯 Meta da Banca
+
+                </h3>
+
+                <span id="textoMeta">
+
+                    R$ 0,00 / R$ 0,00
+
+                </span>
+
+            </div>
+
+            <div class="barra-meta">
+
+                <div id="progresso"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =============================== -->
+        <!-- RESUMO RÁPIDO -->
+        <!-- =============================== -->
+
+        <section class="resumo">
+
+
+
+            <div class="mini-card">
+
+                <span>📅 Hoje</span>
+
+                <h3 id="lucroHoje">
+
+                    R$ 0,00
+
+                </h3>
+
+            </div>
+
+
+
+            <div class="mini-card">
+
+                <span>📆 Semana</span>
+
+                <h3 id="lucroSemana">
+
+                    R$ 0,00
+
+                </h3>
+
+            </div>
+
+
+
+            <div class="mini-card">
+
+                <span>🗓️ Mês</span>
+
+                <h3 id="lucroMes">
+
+                    R$ 0,00
+
+                </h3>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- AQUI COMEÇA A PARTE 2 -->
+        <!-- Nova Aposta -->
+        <!-- Histórico -->
+        <!-- Estatísticas -->
+        <!-- ================================================= -->
+              <!-- ===================================== -->
+        <!-- NOVA APOSTA -->
+        <!-- ===================================== -->
+
+        <section class="bloco" data-secao="nova">
+
+            <div class="titulo-secao">
+
+                <h2>📝 Nova Aposta</h2>
+
+                <p>Cadastre uma nova operação.</p>
+
+            </div>
+
+            <div class="grid-form">
+
+                <div class="campo">
+
+                    <label>Data</label>
+
+                    <input type="date" id="data">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Tipo de Entrada</label>
+
+                    <select id="entrada">
+
+                        <option>Lay 0x2</option>
+
+                        <option>Lay Empate</option>
+
+                        <option>Lay Casa</option>
+
+                        <option>Lay Visitante</option>
+
+                        <option>Back Casa</option>
+
+                        <option>Back Visitante</option>
+
+                        <option>Over 0.5</option>
+
+                        <option>Over 1.5</option>
+
+                        <option>Over 2.5</option>
+
+                        <option>Over 3.5</option>
+
+                        <option>Under 2.5</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo campo-full">
+
+                    <label>Jogo / Mercado</label>
+
+                    <input
+                        type="text"
+                        id="mercado"
+                        placeholder="Ex: Palmeiras x Flamengo">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Stake</label>
+
+                    <input
+                        type="number"
+                        id="stake"
+                        placeholder="0.00">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Odd</label>
+
+                    <input
+                        type="number"
+                        id="odd"
+                        step="0.01"
+                        placeholder="1.50">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Resultado</label>
+
+                    <select id="resultado">
+
+                        <option value="Green">
+
+                            🟢 Green
+
+                        </option>
+
+                        <option value="Red">
+
+                            🔴 Red
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div
+                    class="campo"
+                    id="campoRed"
+                    style="display:none;">
+
+                    <label>Valor do Cash Out</label>
+
+                    <input
+                        type="number"
+                        id="valorRed"
+                        placeholder="0.00">
+
+                </div>
+
+                <div class="campo campo-full">
+
+                    <label>Observações</label>
+
+                    <textarea
+                        id="observacao"
+                        rows="4"
+                        placeholder="Anotações da entrada..."></textarea>
+
+                </div>
+
+            </div>
+
+            <div class="acoes-form">
+
+                <button id="limpar">
+
+                    Limpar
+
+                </button>
+
+                <button id="salvar">
+
+                    💾 Salvar Aposta
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ===================================== -->
+        <!-- HISTÓRICO -->
+        <!-- ===================================== -->
+
+        <section
+            class="bloco"
+            data-secao="historico">
+
+            <div class="titulo-secao">
+
+                <h2>📜 Histórico</h2>
+
+                <p>Todas as operações cadastradas.</p>
+
+            </div>
+
+            <div class="filtros">
+
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar...">
+
+                <select id="filtroResultado">
+
+                    <option value="">
+
+                        Todos
+
+                    </option>
+
+                    <option value="Green">
+
+                        Apenas Greens
+
+                    </option>
+
+                    <option value="Red">
+
+                        Apenas Reds
+
+                    </option>
+
+                </select>
+
+                <button id="limparFiltros">
+
+                    Limpar filtros
+
+                </button>
+
+            </div>
+
+            <div class="tabela-container">
+
+                <table id="tabela">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Data</th>
+
+                            <th>Entrada</th>
+
+                            <th>Mercado</th>
+
+                            <th>Stake</th>
+
+                            <th>Odd</th>
+
+                            <th>Resultado</th>
+
+                            <th>Lucro</th>
+
+                            <th>Ações</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historicoBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- Cards Mobile -->
+
+            <div
+                id="historicoCards"
+                class="historico-cards">
+
+            </div>
+
+        </section>
+                <!-- ===================================== -->
+        <!-- ESTATÍSTICAS -->
+        <!-- ===================================== -->
+
+        <section class="bloco" data-secao="estatisticas">
+
+            <div class="titulo-secao">
+
+                <h2>📈 Estatísticas</h2>
+
+                <p>Desempenho geral das suas operações.</p>
+
+            </div>
+
+            <div class="cards-estatisticas">
+
+                <div class="card-estatistica">
+                    <span>Maior Green</span>
+                    <h3 id="maiorGreen">R$ 0,00</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Maior Red</span>
+                    <h3 id="maiorRed">R$ 0,00</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Stake Média</span>
+                    <h3 id="stakeMedia">R$ 0,00</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Odd Média</span>
+                    <h3 id="oddMedia">0.00</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Lucro Médio</span>
+                    <h3 id="lucroMedio">R$ 0,00</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Total de Apostas</span>
+                    <h3 id="totalApostas">0</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Maior Sequência Green</span>
+                    <h3 id="seqGreen">0</h3>
+                </div>
+
+                <div class="card-estatistica">
+                    <span>Maior Sequência Red</span>
+                    <h3 id="seqRed">0</h3>
+                </div>
+
+                <div class="card-estatistica destaque">
+                    <span>Melhor Entrada</span>
+                    <h3 id="melhorEntrada">-</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ===================================== -->
+        <!-- GESTÃO DE BANCA -->
+        <!-- ===================================== -->
+
+        <section class="bloco" data-secao="banca">
+
+            <div class="titulo-secao">
+
+                <h2>💰 Gestão de Banca</h2>
+
+                <p>Controle sua evolução.</p>
+
+            </div>
+
+            <div class="grid-form">
+
+                <div class="campo">
+
+                    <label>Banca Inicial</label>
+
+                    <input
+                        type="number"
+                        id="bancaInicial"
+                        placeholder="0.00">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Meta da Banca</label>
+
+                    <input
+                        type="number"
+                        id="metaBanca"
+                        placeholder="0.00">
+
+                </div>
+
+            </div>
+
+            <div class="acoes-form">
+
+                <button id="salvarBanca">
+
+                    💾 Salvar
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- ===================================== -->
+        <!-- CONFIGURAÇÕES -->
+        <!-- ===================================== -->
+
+        <section class="bloco" data-secao="config">
+
+            <div class="titulo-secao">
+
+                <h2>⚙ Configurações</h2>
+
+                <p>Personalize seu sistema.</p>
+
+            </div>
+
+            <div class="grid-form">
+
+                <div class="campo">
+
+                    <label>Comissão Betfair (%)</label>
+
+                    <input
+                        type="number"
+                        id="comissao"
+                        step="0.1"
+                        placeholder="6.5">
+
+                </div>
+
+            </div>
+
+            <div class="acoes-form">
+
+                <button id="salvarConfig">
+
+                    💾 Salvar Configurações
+
+                </button>
+
+                <button id="exportar">
+
+                    📤 Exportar Backup
+
+                </button>
+
+                <button id="importar">
+
+                    📥 Importar Backup
+
+                </button>
+
+                <button class="danger" id="limparHistorico">
+
+                    🗑 Limpar Histórico
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+
+
+<!-- ===================================== -->
+<!-- MODAL EDITAR APOSTA -->
+<!-- ===================================== -->
+
+<div class="modal" id="modalEditar">
+
+    <div class="modal-content">
+
+        <h2>✏ Editar Aposta</h2>
+
+        <div id="conteudoEditar"></div>
+
+        <div class="modal-acoes">
+
+            <button id="cancelarEditar">
+
+                Cancelar
+
+            </button>
+
+            <button id="confirmarEditar">
+
+                Salvar Alterações
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- ===================================== -->
+<!-- MODAL EXCLUIR -->
+<!-- ===================================== -->
+
+<div class="modal" id="modalExcluir">
+
+    <div class="modal-content pequeno">
+
+        <h2>Excluir aposta?</h2>
+
+        <p>
+
+            Essa ação não poderá ser desfeita.
+
+        </p>
+
+        <div class="modal-acoes">
+
+            <button id="cancelarExcluir">
+
+                Cancelar
+
+            </button>
+
+            <button class="danger" id="confirmarExcluir">
+
+                Excluir
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- ===================================== -->
+<!-- TOAST -->
+<!-- ===================================== -->
+
+<div id="toast"></div>
+
+
+
+
+
+<!-- ===================================== -->
+<!-- LOADER -->
+<!-- ===================================== -->
+
+<div id="loader">
+
+    <div class="spinner"></div>
+
+</div>
+
+
+
+
+
+<!-- ===================================== -->
+<!-- INPUT IMPORTAÇÃO -->
+<!-- ===================================== -->
+
+<input
+    type="file"
+    id="arquivoBackup"
+    accept=".json"
+    hidden>
+
+
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
